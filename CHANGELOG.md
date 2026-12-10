@@ -1,3 +1,7 @@
+## 0.3.1
+
+- Widened `xml` dependency constraint to `>=6.6.1 <8.0.0` to maintain compatibility with packages still relying on `xml` 6.x.
+
 ## 0.3.0
 - Breaking: Fixed typo in ImageMimeType enum (html renamed to webp).
 - Added legacy EPUB 2 navigation (EPUB/toc.ncx) via NcxBuilder for better compatibility with older e-readers (e.g., PocketBook / Adobe RMSDK).
