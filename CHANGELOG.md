@@ -1,3 +1,8 @@
+## 0.3.2
+
+* Replaced `namespaceUris` with explicit `xmlns` attributes in XML builders to ensure full compatibility with both `xml` 6.x and 7.x without deprecation warnings.
+
+
 ## 0.3.1
 
 - Widened `xml` dependency constraint to `>=6.6.1 <8.0.0` to maintain compatibility with packages still relying on `xml` 6.x.

@@ -19,8 +19,7 @@ class NcxBuilder {
 
     builder.element(
       'ncx',
-      namespaceUris: {null: ncxNs},
-      attributes: {'version': '2005-1'},
+      attributes: {'xmlns': ncxNs, 'version': '2005-1'},
       nest: () {
         builder.element(
           'head',

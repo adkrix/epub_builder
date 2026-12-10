@@ -16,11 +16,12 @@ class NavigationBuilder {
   xml.XmlBuilder build() {
     builder.element(
       'html',
-      namespaceUris: {
-        null: 'http://www.w3.org/1999/xhtml',
-        'epub': 'http://www.idpf.org/2007/ops',
+      attributes: {
+        'xmlns': 'http://www.w3.org/1999/xhtml',
+        'xmlns:epub': 'http://www.idpf.org/2007/ops',
+        'lang': book.language,
+        'xml:lang': book.language,
       },
-      attributes: {'lang': book.language, 'xml:lang': book.language},
       nest: () {
         builder.element(
           'head',

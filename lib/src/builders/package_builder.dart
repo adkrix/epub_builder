@@ -19,8 +19,8 @@ class PackageBuilder {
 
     builder.element(
       'package',
-      namespaceUris: {null: EpubDefs.opfNS},
       attributes: {
+        'xmlns': EpubDefs.opfNS,
         'version': '3.0',
         'unique-identifier': 'pub-identifier',
         'xml:lang': book.language,
