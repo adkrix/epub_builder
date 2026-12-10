@@ -1,15 +1,15 @@
 name: epub_builder
-version: 0.2.3
+version: 0.3.0
 description: A simple epub3 file builder with a minimal set of input data (authors, title, chapter list) and additional optional parameters.
 homepage: https://github.com/adkrix/epub_builder
 repository: https://github.com/adkrix/epub_builder
 
 environment:
-  sdk: ^3.9.0
+  sdk: ^3.11.0
 
 dependencies:
   archive: ^4.0.7
-  xml: ^6.6.1
+  xml: ^7.0.0
   uuid: ^4.5.2
 
 dev_dependencies:
@@ -33,4 +33,3 @@ topics:
   - generator
   - builder
   - creator
-

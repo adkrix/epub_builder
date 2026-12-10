@@ -16,10 +16,11 @@ class NavigationBuilder {
   xml.XmlBuilder build() {
     builder.element(
       'html',
-      namespaces: {
-        'http://www.w3.org/1999/xhtml': null,
-        'http://www.idpf.org/2007/ops': 'epub',
+      namespaceUris: {
+        null: 'http://www.w3.org/1999/xhtml',
+        'epub': 'http://www.idpf.org/2007/ops',
       },
+      attributes: {'lang': book.language, 'xml:lang': book.language},
       nest: () {
         builder.element(
           'head',
@@ -37,8 +38,7 @@ class NavigationBuilder {
           nest: () {
             builder.element(
               'nav',
-              // role="doc-toc" ??
-              attributes: {'epub:type': 'toc', 'id': 'toc'},
+              attributes: {'epub:type': 'toc', 'role': 'doc-toc', 'id': 'toc'},
               nest: () {
                 if (book.navigationTitle is String &&
                     book.navigationTitle!.trim() != '') {

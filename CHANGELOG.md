@@ -1,3 +1,11 @@
+## 0.3.0
+- Breaking: Fixed typo in ImageMimeType enum (html renamed to webp).
+- Added legacy EPUB 2 navigation (EPUB/toc.ncx) via NcxBuilder for better compatibility with older e-readers (e.g., PocketBook / Adobe RMSDK).
+- Added EPUB Accessibility metadata (schema:accessMode, schema:accessModeSufficient, schema:accessibilityFeature, schema:accessibilityHazard, schema:accessibilitySummary) to package.opf.
+- Added xml:lang to <package> and lang / xml:lang attributes to all XHTML content documents and nav.xhtml.
+- Added role="doc-toc" attribute to navigation <nav> element in nav.xhtml.
+- Updated xml dependency to ^7.0.0 and migrated XmlBuilder calls from deprecated namespaces to namespaceUris.
+
 ## 0.2.3
 
 - Fix invalid XHTML (self-closing `<link/>`) — корректное открытие на PocketBook.

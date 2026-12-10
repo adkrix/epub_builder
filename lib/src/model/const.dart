@@ -13,7 +13,7 @@ enum ImageMimeType {
   jpeg(extension: 'jpeg', mimeType: 'image/jpeg'),
   png(extension: 'png', mimeType: 'image/png'),
   svg(extension: 'svg', mimeType: 'image/svg+xml'),
-  html(extension: 'webp', mimeType: 'image/webp');
+  webp(extension: 'webp', mimeType: 'image/webp');
 
   final String mimeType;
   final String extension;

@@ -6,16 +6,20 @@ import 'manifest_item.dart';
 /// Epub chapter object
 class EpubChapter {
   String? _base;
+  String? _lang;
   final String title;
   final String content;
   final List<EpubChapter> children;
   final List<EpubAnchor> anchors;
 
-  String get html => EpubDefs.bodyToXhtml(title: title, body: content, id: id);
+  String get html =>
+      EpubDefs.bodyToXhtml(title: title, body: content, id: id, lang: _lang);
   String get _hash => Object.hash(title, content).toRadixString(16);
   String get id => 'ch_${_base ?? _hash}';
   set base(String val) => _base = val;
   String get base => _base ?? _hash;
+  set lang(String val) => _lang = val;
+  String? get lang => _lang;
   String get href => EpubDefs.textHref(base);
   String get hrefAnchor => '$href#$id';
   String get archpath => EpubDefs.textArchPath(base);

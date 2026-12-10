@@ -16,12 +16,14 @@ class EpubDefs {
   static const opfArchPath = '$root/package.opf';
 
   static const navHref = 'nav.xhtml';
+  static const ncxHref = 'toc.ncx';
   static const cssHref = 'styles.css';
   static String textHref(String base) => 'xhtml/$base.xhtml';
   static String imageHref(String path) => 'images/$path';
   static String coverHref(String extension) => imageHref('cover.$extension');
 
   static const navArchPath = '$root/$navHref';
+  static const ncxArchPath = '$root/$ncxHref';
   static const cssArchPath = '$root/$cssHref';
   static String textArchPath(String base) => '$root/${textHref(base)}';
   static String imageArchPath(String path) => '$root/${imageHref(path)}';
@@ -30,7 +32,7 @@ class EpubDefs {
 
   /// Container content
   static const containerContent =
-  '''<?xml version="1.0" encoding="UTF-8"?>
+      '''<?xml version="1.0" encoding="UTF-8"?>
 <container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0">
    <rootfiles>
       <rootfile full-path="$opfArchPath" media-type="application/oebps-package+xml"/>
@@ -55,11 +57,15 @@ class EpubDefs {
     required String title,
     required String body,
     String? id,
+    String? lang,
   }) {
     final safeTitle = const HtmlEscape().convert(title);
     final idAttr = id != null ? ' id="$id"' : '';
+    final langAttr = (lang != null && lang.trim().isNotEmpty)
+        ? ' lang="${const HtmlEscape().convert(lang.trim())}" xml:lang="${const HtmlEscape().convert(lang.trim())}"'
+        : '';
     return '''<?xml version="1.0" encoding="utf-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml"$langAttr>
   <head>
   <meta charset="utf-8"/>
   <title>$safeTitle</title>

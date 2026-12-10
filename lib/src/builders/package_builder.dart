@@ -19,8 +19,12 @@ class PackageBuilder {
 
     builder.element(
       'package',
-      namespaces: {EpubDefs.opfNS: null},
-      attributes: {'version': '3.0', 'unique-identifier': 'pub-identifier'},
+      namespaceUris: {null: EpubDefs.opfNS},
+      attributes: {
+        'version': '3.0',
+        'unique-identifier': 'pub-identifier',
+        'xml:lang': book.language,
+      },
       nest: () {
         const dcUri = 'http://purl.org/dc/elements/1.1/';
         builder.element(
@@ -59,6 +63,41 @@ class PackageBuilder {
               attributes: {'property': 'dcterms:modified'},
               nest: now.toIsoString(),
             );
+
+            // Accessibility metadata (Schema.org)
+            builder.element(
+              'meta',
+              attributes: {'property': 'schema:accessMode'},
+              nest: 'textual',
+            );
+            if (book.coverImage != null) {
+              builder.element(
+                'meta',
+                attributes: {'property': 'schema:accessMode'},
+                nest: 'visual',
+              );
+            }
+            builder.element(
+              'meta',
+              attributes: {'property': 'schema:accessModeSufficient'},
+              nest: 'textual',
+            );
+            builder.element(
+              'meta',
+              attributes: {'property': 'schema:accessibilityFeature'},
+              nest: 'tableOfContents',
+            );
+            builder.element(
+              'meta',
+              attributes: {'property': 'schema:accessibilityHazard'},
+              nest: 'none',
+            );
+            builder.element(
+              'meta',
+              attributes: {'property': 'schema:accessibilitySummary'},
+              nest:
+                  'This publication conforms to EPUB Accessibility standards.',
+            );
           },
         );
         manifest();
@@ -85,6 +124,7 @@ class PackageBuilder {
   void spine() {
     builder.element(
       'spine',
+      attributes: {'toc': 'ncx'},
       nest: () {
         for (var i in book.spine) {
           builder.element('itemref', attributes: i.attributes);

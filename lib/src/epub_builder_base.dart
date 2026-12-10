@@ -38,6 +38,14 @@ class EpubBuilder {
     );
     book.manifest.add(nav);
 
+    ///   EPUB/toc.ncx
+    final ncx = ManifestItem(
+      id: 'ncx',
+      href: EpubDefs.ncxHref,
+      mediaType: 'application/x-dtbncx+xml',
+    );
+    book.manifest.add(ncx);
+
     /// css
     _manifestCss();
 
@@ -64,6 +72,8 @@ class EpubBuilder {
     archive.addFile(
       _xmlFile(EpubDefs.navArchPath, NavigationBuilder(book).build()),
     );
+
+    archive.addFile(_xmlFile(EpubDefs.ncxArchPath, NcxBuilder(book).build()));
   }
 
   /// add _mimetype file
@@ -81,6 +91,7 @@ class EpubBuilder {
     EpubChapter chapter,
     Set<String> fileNameSet,
   ) {
+    chapter.lang ??= book.language;
     final fileHref = chapter.manifestItem.href;
     if (!fileNameSet.contains(fileHref)) {
       archive.addFile(ArchiveFile.string(chapter.archpath, chapter.html));
@@ -142,6 +153,7 @@ class EpubBuilder {
         EpubDefs.textArchPath('00-title'),
         EpubDefs.bodyToXhtml(
           title: book.title,
+          lang: book.language,
           body:
               '''<img src="../${coverManifestItem.href}" alt="Cover image"/>
           ${book.authors.map((author) => '<h2>$author</h2>').join()}
