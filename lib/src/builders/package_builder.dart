@@ -26,36 +26,30 @@ class PackageBuilder {
         'xml:lang': book.language,
       },
       nest: () {
-        const dcUri = 'http://purl.org/dc/elements/1.1/';
         builder.element(
           'metadata',
+          attributes: {'xmlns:dc': 'http://purl.org/dc/elements/1.1/'},
           nest: () {
-            builder.namespace(dcUri, 'dc');
             builder.element(
-              'identifier',
-              namespace: dcUri,
+              'dc:identifier',
               attributes: {'id': 'pub-identifier'},
               nest: uid,
             );
-            builder.element('title', namespace: dcUri, nest: book.title);
+            builder.element('dc:title', nest: book.title);
             if (book.description != null) {
-              builder.element(
-                'description',
-                namespace: dcUri,
-                nest: book.description,
-              );
+              builder.element('dc:description', nest: book.description);
             }
 
-            builder.element('language', namespace: dcUri, nest: book.language);
+            builder.element('dc:language', nest: book.language);
 
             for (final author in book.authors) {
-              builder.element('creator', namespace: dcUri, nest: author);
+              builder.element('dc:creator', nest: author);
             }
 
             final now = DateTime.now().toUtc();
 
             if (book.published != null) {
-              builder.element('date', namespace: dcUri, nest: book.published);
+              builder.element('dc:date', nest: book.published);
             }
 
             builder.element(

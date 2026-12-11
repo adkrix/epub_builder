@@ -15,11 +15,13 @@ class NcxBuilder {
 
   xml.XmlBuilder build() {
     _playOrder = 0;
-    const ncxNs = 'http://www.daisy.org/z3986/2005/ncx/';
 
     builder.element(
       'ncx',
-      attributes: {'xmlns': ncxNs, 'version': '2005-1'},
+      attributes: {
+        'xmlns': 'http://www.daisy.org/z3986/2005/ncx/',
+        'version': '2005-1',
+      },
       nest: () {
         builder.element(
           'head',
