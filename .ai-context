@@ -1,4 +1,7 @@
 $40
 
-[example]
+[!example]
 example/
+@example/demo_book_src\00.md
+@example/demo_book_src\01.md
+@example/demo_book_src\02.md

@@ -1,3 +1,8 @@
+## 0.3.4
+
+- Added standalone `example/epub_builder.dart` for pub.dev example tab and full package scoring.
+- Simplified `ManifestItem.attributes` map initialization using null-aware elements.
+
 ## 0.3.3
 
 - Added comprehensive `dartdoc` API documentation across all public libraries, classes, enums, and methods.

@@ -67,16 +67,28 @@ void main() {
 - Install `dart` (SDK `^3.11.0`)
 - Install `yq` (optional, for the `./wrk` helper script)
 
+markdown
 ## Publishing
 
 1. Commit changes
 2. Update version in `pubspec.yaml`
 3. Update `CHANGELOG.md`
-4. Create version commit:
+4. Run local package analysis:
+   ```shell
+   pana -
+   ```
+5. Create version commit:
    ```shell
    ./wrk -cp
    ```
-5. Publish release:
+6. Verify archive before publishing:
+   ```shell
+   dart pub publish --dry-run
+   ```
+7. Publish release:
    ```shell
    dart pub publish
    ```
+## Used EPUB checker
+
+https://bookery.app/epub_validation

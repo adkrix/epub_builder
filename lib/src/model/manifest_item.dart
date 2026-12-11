@@ -34,9 +34,9 @@ class ManifestItem {
       'id': id,
       'href': href,
       'media-type': mediaType,
-      if (mediaOverlay != null) 'media-overlay': mediaOverlay!,
-      if (fallback != null) 'fallback': fallback!,
-      if (properties != null) 'properties': properties!,
+      'media-overlay': ?mediaOverlay,
+      'fallback': ?fallback,
+      'properties': ?properties,
     };
   }
 
