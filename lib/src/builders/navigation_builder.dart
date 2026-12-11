@@ -3,16 +3,21 @@ import 'package:xml/xml.dart' as xml;
 
 import '../model/model.dart';
 
-/// Epub navigation builder. Create xml
+/// Builder for the EPUB 3 XHTML navigation document (`nav.xhtml`).
 class NavigationBuilder {
+  /// The source book model.
   final EpubBook book;
+
+  /// The underlying XML builder instance.
   late final xml.XmlBuilder builder;
 
+  /// Creates a [NavigationBuilder] for the given [book].
   NavigationBuilder(this.book) {
     builder = xml.XmlBuilder();
     builder.processing('xml', 'version="1.0"');
   }
 
+  /// Builds the complete `nav.xhtml` XML document.
   xml.XmlBuilder build() {
     builder.element(
       'html',
@@ -62,6 +67,7 @@ class NavigationBuilder {
     return builder;
   }
 
+  /// Appends an ordered list `<ol>` of [chapters] to the navigation tree.
   void chapterList(List<EpubChapter> chapters) {
     builder.element(
       'ol',
@@ -73,6 +79,7 @@ class NavigationBuilder {
     );
   }
 
+  /// Appends a single `<li>` navigation item for [chapter], its anchors, and subchapters.
   void listItem(EpubChapter chapter) {
     builder.element(
       'li',
@@ -103,6 +110,7 @@ class NavigationBuilder {
     );
   }
 
+  /// Appends an anchor tag `<a href="...">` with the given [href] and [title].
   void linkItem(String href, String title) {
     builder.element('a', attributes: {'href': href}, nest: title);
   }

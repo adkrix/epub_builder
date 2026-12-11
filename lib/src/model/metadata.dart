@@ -1,14 +1,25 @@
 import 'package:uuid/uuid.dart';
 
-/// Epub metadata
+/// Dublin Core and EPUB package metadata for an [EpubBook].
 class Metadata {
+  /// Publication title (`dc:title`).
   final String title;
+
+  /// List of publication authors/creators (`dc:creator`).
   late final List<String> creators;
+
   late final String _identifier;
+
+  /// Primary publication language tag (`dc:language`).
   final String language;
+
+  /// Optional publication description (`dc:description`).
   String? description;
+
+  /// Optional publication date string (`dc:date`).
   String? published;
 
+  /// Creates a [Metadata] instance, generating a random UUID if [identifier] is omitted.
   Metadata({
     required this.title,
     this.description,
@@ -20,8 +31,11 @@ class Metadata {
     _identifier = identifier ?? 'urn:uuid:${Uuid().v4()}';
     creators = authors.isNotEmpty ? authors : ['Epub Builder'];
   }
+
+  /// Unique publication identifier (`dc:identifier`).
   String get identifier => _identifier;
 
+  /// Factory helper to create [Metadata] with default language `'en'`.
   factory Metadata.create(
     String title,
     List<String> authors, {
@@ -35,7 +49,7 @@ class Metadata {
       authors: authors,
       description: description,
       published: published,
-      identifier: identifier, // or your code
+      identifier: identifier,
       language: language,
     );
     return metadata;

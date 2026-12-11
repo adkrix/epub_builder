@@ -1,6 +1,6 @@
-/// DateTime extension adds toIsoString functionality
+/// DateTime extension adding ISO 8601 string formatting without fractional seconds.
 extension DTE on DateTime {
-  /// CCYY-MM-DDThh:mm:ssZ
+  /// Formats the [DateTime] as `CCYY-MM-DDThh:mm:ssZ` (or local offset-free string).
   String toIsoString() {
     String y = (year >= -9999 && year <= 9999)
         ? _fourDigits(year)
@@ -41,6 +41,7 @@ extension DTE on DateTime {
   }
 }
 
+/// Joins two path segments [a1] and [a2] with a forward slash.
 String joinPath(String a1, String a2) {
   return '$a1/$a2';
 }

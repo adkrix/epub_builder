@@ -4,16 +4,21 @@ import '../epub_defs.dart';
 import '../util.dart';
 import '../model/model.dart';
 
-/// Package opf xml file builder
+/// Builder for the OPF package document (`package.opf`).
 class PackageBuilder {
+  /// The source book model.
   final EpubBook book;
+
+  /// The underlying XML builder instance.
   late final xml.XmlBuilder builder;
 
+  /// Creates a [PackageBuilder] for the given [book].
   PackageBuilder(this.book) {
     builder = xml.XmlBuilder();
     builder.processing('xml', 'version="1.0"');
   }
 
+  /// Builds the complete `package.opf` XML document.
   xml.XmlBuilder build() {
     final uid = book.metadata.identifier;
 
@@ -101,7 +106,7 @@ class PackageBuilder {
     return builder;
   }
 
-  // ----------------
+  /// Appends the `<manifest>` element containing all book resources.
   void manifest() {
     builder.element(
       'manifest',
@@ -113,8 +118,7 @@ class PackageBuilder {
     );
   }
 
-  // ----------------
-
+  /// Appends the `<spine>` element defining the linear reading order.
   void spine() {
     builder.element(
       'spine',
@@ -134,6 +138,7 @@ class PackageBuilder {
     );
   }
 
+  /// Recursively appends `<itemref>` elements for [chapter] and its children.
   void spineItem(EpubChapter chapter) {
     final manifestItem = chapter.manifestItem;
     builder.element('itemref', attributes: {'idref': manifestItem.id});

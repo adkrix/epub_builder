@@ -6,30 +6,35 @@ import 'builders/builders.dart';
 import 'epub_defs.dart';
 import 'model/model.dart';
 
-/// Base epub builder
+/// Base EPUB archive builder that compiles an [EpubBook] into binary bytes.
 class EpubBuilder {
+  /// The source book model containing metadata, chapters, and assets.
   final EpubBook book;
+
+  /// Whether generated XML files should be formatted with indentation.
   final bool pretty;
+
+  /// Creates an [EpubBuilder] for the given [book].
   const EpubBuilder(this.book, {this.pretty = true});
 
-  /// encode to bin
+  /// Encodes the [book] into a compressed EPUB binary archive.
   List<int>? encode() {
     final archive = Archive();
     _write(archive);
     return ZipEncoder().encode(archive);
   }
 
-  /// create archive
+  /// Populates the [archive] with all required EPUB files and metadata.
   void _write(Archive archive) {
-    ///   mimetype
+    // mimetype
     archive.addFile(_mimetype());
 
-    /// META-INF/container.xml
+    // META-INF/container.xml
     archive.addFile(
       ArchiveFile.string(EpubDefs.containerPath, EpubDefs.containerContent),
     );
 
-    ///   EPUB/nav.xhtml
+    // EPUB/nav.xhtml
     final nav = ManifestItem(
       id: 'nav',
       href: EpubDefs.navHref,
@@ -38,7 +43,7 @@ class EpubBuilder {
     );
     book.manifest.add(nav);
 
-    ///   EPUB/toc.ncx
+    // EPUB/toc.ncx
     final ncx = ManifestItem(
       id: 'ncx',
       href: EpubDefs.ncxHref,
@@ -46,10 +51,10 @@ class EpubBuilder {
     );
     book.manifest.add(ncx);
 
-    /// css
+    // css
     _manifestCss();
 
-    /// cover-image
+    // cover-image
     final coverImageFiles = _addCoverImage();
 
     // EPUB/package.opf
@@ -76,7 +81,7 @@ class EpubBuilder {
     archive.addFile(_xmlFile(EpubDefs.ncxArchPath, NcxBuilder(book).build()));
   }
 
-  /// add _mimetype file
+  /// Creates the uncompressed `mimetype` entry required as the first file in an EPUB archive.
   ArchiveFile _mimetype() {
     return ArchiveFile.noCompress(
       'mimetype',
@@ -85,7 +90,7 @@ class EpubBuilder {
     );
   }
 
-  /// add chapter to archive
+  /// Recursively writes [chapter] and its subchapters into the [archive].
   void _writeChapter(
     Archive archive,
     EpubChapter chapter,
@@ -103,7 +108,7 @@ class EpubBuilder {
     }
   }
 
-  /// add xml file to archive
+  /// Serializes an [xml.XmlBuilder] document into an UTF-8 [ArchiveFile].
   ArchiveFile _xmlFile(String name, xml.XmlBuilder builder) {
     final bytes = utf8.encode(
       builder.buildDocument().toXmlString(pretty: pretty),
@@ -111,7 +116,7 @@ class EpubBuilder {
     return ArchiveFile(name, bytes.length, bytes);
   }
 
-  /// add css manifest to archive
+  /// Registers the default CSS stylesheet in the book manifest.
   void _manifestCss() {
     final css = ManifestItem(
       id: 'css',
@@ -121,7 +126,7 @@ class EpubBuilder {
     book.manifest.add(css);
   }
 
-  /// add cover image to archive
+  /// Generates the cover image and title page archive entries if a cover image is present.
   List<ArchiveFile> _addCoverImage() {
     final coverImage = book.coverImage;
     if (coverImage == null) return [];

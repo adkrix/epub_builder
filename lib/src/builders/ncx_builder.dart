@@ -2,17 +2,22 @@ import 'package:xml/xml.dart' as xml;
 
 import '../model/model.dart';
 
-/// Epub 2 NCX navigation builder for legacy reader compatibility
+/// Builder for the EPUB 2 NCX navigation document (`toc.ncx`) for legacy reader compatibility.
 class NcxBuilder {
+  /// The source book model.
   final EpubBook book;
+
+  /// The underlying XML builder instance.
   late final xml.XmlBuilder builder;
   int _playOrder = 0;
 
+  /// Creates an [NcxBuilder] for the given [book].
   NcxBuilder(this.book) {
     builder = xml.XmlBuilder();
     builder.processing('xml', 'version="1.0" encoding="utf-8"');
   }
 
+  /// Builds the complete `toc.ncx` XML document.
   xml.XmlBuilder build() {
     _playOrder = 0;
 
