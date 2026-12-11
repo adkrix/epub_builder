@@ -1,3 +1,8 @@
+## 0.3.3
+
+- Added comprehensive `dartdoc` API documentation across all public libraries, classes, enums, and methods.
+- Improved pub.dev documentation score.
+
 ## 0.3.2
 
 * Replaced `namespaceUris` with explicit `xmlns` attributes in XML builders to ensure full compatibility with both `xml` 6.x and 7.x without deprecation warnings.
